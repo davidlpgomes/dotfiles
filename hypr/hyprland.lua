@@ -21,6 +21,7 @@ hl.monitor({ output = "DP-2", mode = "1920x1080@144", position = "auto-right", s
 hl.config({
 	render = {
 		expand_undersized_textures = false,
+		cm_auto_hdr = 0,
 	},
 })
 
@@ -317,6 +318,13 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 
 -- Screenshot
 hl.bind("Print", hl.dsp.exec_cmd('grim -g "$(slurp -d)" - | wl-copy'))
+-- Saves a PNG to ~/Pictures/Screenshots instead of copying to the clipboard
+hl.bind(
+	"SHIFT + Print",
+	hl.dsp.exec_cmd(
+		'f=~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png; grim -g "$(slurp -d)" "$f" && notify-send -i "$f" "Screenshot salvo" "$f"'
+	)
+)
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
